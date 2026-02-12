@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine? 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    main {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Main Container */
+    .container {
+      text-align: center;
+      background: white;
+      border-radius: 30px;
+      padding: 4rem 3rem;
+      max-width: 700px;
+      width: 90%;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 10;
+      animation: slideUp 0.8s ease-out;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Photo Gallery */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .photo-gallery.three-photos {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .photo-box {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(196, 69, 105, 0.2);
+      border: 3px solid #ff6b9d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f5f5;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .photo-box:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Header */
+    h1 {
+      font-size: 3.5rem;
+      color: #c44569;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: #ff6b9d;
+      margin-bottom: 2rem;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Question Box */
+    .question {
+      font-size: 2.2rem;
+      color: #333;
+      margin-bottom: 2.5rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .heart-accent {
+      color: #ff6b9d;
+      font-size: 2.5rem;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 1.2rem 2.5rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      letter-spacing: 1px;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+      color: white;
+      min-width: 140px;
+    }
+
+    .yes-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(196, 69, 105, 0.4);
+    }
+
+    .no-btn {
+      background: #f0f0f0;
+      color: #333;
+      min-width: 140px;
+      border: 2px solid #ddd;
+    }
+
+    .no-btn:hover {
+      background: #e0e0e0;
+      transform: translateY(-3px);
+    }
+
+    /* Success Screen */
+    .success-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+      z-index: 1000;
+      animation: fadeIn 0.5s ease;
+      overflow: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .success-screen.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Success Content */
+    .success-content {
+      text-align: center;
+      color: white;
+      z-index: 1001;
+      max-width: 600px;
+      animation: zoomIn 0.6s ease 0.3s both;
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .success-content h2 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      margin-bottom: 2rem;
+    }
+
+    .message-box p {
+      font-size: 1.3rem;
+      line-height: 2;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+
+    .special-text {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin: 1.5rem 0;
+      line-height: 1.9;
+    }
+
+    /* Confetti and Particles */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .flower {
+      position: fixed;
+      font-size: 2rem;
+      top: -50px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti Pop Animation */
+    @keyframes pop {
+      0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-pop {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      z-index: 999;
+      pointer-events: none;
+      animation: pop 0.6s ease-out forwards;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 2.5rem 1.5rem;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .question {
+        font-size: 1.5rem;
+      }
+
+      .photo-gallery {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .photo-gallery.three-photos {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .photo-box {
+        max-width: 100%;
+      }
+
+      .button-group {
+        gap: 1rem;
+      }
+
+      button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+      }
+
+      .success-content h2 {
+        font-size: 2.5rem;
+      }
+
+      .message-box p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <main><!-- Main Container -->
+   <div class="container">
+    <div class="photo-gallery three-photos">
+     <div class="photo-box"><img src="https://imgur.com/faN6CMh.jpg" alt="Us" loading="lazy" onerror="console.error('Photo failed to load'); this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23ff6b9d%22 width=%22400%22 height=%22300%22/%3E%3C/svg%3E'">
+     </div>
+     <div class="photo-box"><img src="https://imgur.com/4aeYzLR.jpg" alt="Us" loading="lazy" onerror="console.error('Photo failed to load'); this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23c44569%22 width=%22400%22 height=%22300%22/%3E%3C/svg%3E'">
+     </div>
+     <div class="photo-box"><img src="https://imgur.com/rWZvIqI.jpg" alt="Us" loading="lazy" onerror="console.error('Photo failed to load'); this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%23ff69b4%22 width=%22400%22 height=%22300%22/%3E%3C/svg%3E'">
+     </div>
+    </div>
+    <h1>Angel</h1>
+    <p class="subtitle">✨ There's something I need to ask you ✨</p>
+    <p class="question">Will you be my<br><span class="heart-accent">Valentine?</span></p>
+    <div class="button-group"><button class="yes-btn" onclick="celebrate()">💕 YES! 💕</button> <button class="no-btn" onclick="tryAgain()">Maybe later...</button>
+    </div>
+   </div><!-- Success Screen -->
+   <div class="success-screen" id="successScreen">
+    <div class="success-content">
+     <h2>YES! 🎉💕</h2>
+     <div class="message-box">
+      <p>You just made me the happiest!</p>
+      <p class="special-text">Angel, this is our first Valentine's together and I couldn't be more excited. <br><br>
+        I've been dreaming about this moment, about spending this special day celebrating you and us.</p>
+      <p class="special-text">You're so beautiful, so kind, so incredible. Every day with you feels like a gift. I want to make every moment count and show you just how much you mean to me.</p>
+      <p class="special-text">I can't wait to create countless Valentine's memories with you. You're my angel, and I'm so grateful for you.</p>
+      <p style="font-size: 1.5rem; margin-top: 2rem;">Happy Valentine's Day, my love ❤️</p>
+     </div>
+     <p style="font-size: 1.2rem; opacity: 0.9;">I love you so much! 💕🌹✨</p>
+    </div>
+   </div>
+  </main>
+  <script>
+    let noClickCount = 0;
+
+    function celebrate() {
+      // Show success screen
+      document.getElementById('successScreen').classList.add('show');
+      
+      // Create confetti pop burst
+      createConfettiPop();
+      
+      // Create confetti
+      createConfetti();
+      
+      // Create falling flowers
+      createFlowers();
+    }
+
+    function createConfettiPop() {
+      // Create multiple confetti pieces that burst outward
+      const popCount = 60;
+      const colors = ['#ff6b9d', '#c44569', '#ff69b4', '#ff1493', '#ff85b7', '#ffffff'];
+      
+      for (let i = 0; i < popCount; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.classList.add('confetti-pop');
+          
+          // Random position starting from center
+          const startX = window.innerWidth / 2 + (Math.random() - 0.5) * 100;
+          const startY = window.innerHeight / 2 + (Math.random() - 0.5) * 100;
+          
+          confetti.style.left = startX + 'px';
+          confetti.style.top = startY + 'px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          
+          // Random direction for burst effect
+          const angle = (i / popCount) * Math.PI * 2;
+          const distance = 200 + Math.random() * 300;
+          const endX = Math.cos(angle) * distance;
+          const endY = Math.sin(angle) * distance;
+          
+          confetti.style.setProperty('--tx', endX + 'px');
+          confetti.style.setProperty('--ty', endY + 'px');
+          
+          // Custom animation for burst
+          const style = document.createElement('style');
+          style.textContent = `
+            @keyframes burst-${i} {
+              0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+              }
+              100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+              }
+            }
+            .burst-${i} {
+              animation: burst-${i} 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+            }
+          `;
+          document.head.appendChild(style);
+          confetti.classList.add(`burst-${i}`);
+          
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 800);
+        }, i * 20);
+      }
+    }
+
+    function createConfetti() {
+      const confettiPieces = 80;
+      const colors = ['#ff6b9d', '#c44569', '#ff69b4', '#ff1493', '#ff85b7'];
+      
+      for (let i = 0; i < confettiPieces; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.classList.add('confetti');
+          
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animation = `fall ${2 + Math.random() * 1.5}s linear`;
+          confetti.style.opacity = Math.random() * 0.8 + 0.2;
+          
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 30);
+      }
+    }
+
+    function createFlowers() {
+      const flowers = ['🌹', '🌸', '💐', '🌺', '🌻'];
+      const flowerCount = 30;
+      
+      for (let i = 0; i < flowerCount; i++) {
+        setTimeout(() => {
+          const flower = document.createElement('div');
+          flower.classList.add('flower');
+          
+          flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+          flower.style.left = Math.random() * 100 + '%';
+          flower.style.animationDuration = (3 + Math.random() * 2) + 's';
+          flower.style.animationDelay = Math.random() * 0.5 + 's';
+          
+          document.body.appendChild(flower);
+          
+          setTimeout(() => flower.remove(), 6000);
+        }, i * 100);
+      }
+    }
+
+    function tryAgain() {
+      noClickCount++;
+      const messages = [
+        'Take your time! 💕',
+        'I\'ll wait for you ❤️',
+        'Think about it more... 🥺',
+        'You know you want to! 😉',
+        'Come ooooon! 🌹✨'
+      ];
+      
+      alert(messages[Math.min(noClickCount - 1, messages.length - 1)]);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ccf175010dcfba3',t:'MTc3MDkzMDgxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
